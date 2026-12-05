@@ -43,7 +43,13 @@ def make_handler(service: MatchingService, quiet: bool = False):
             self.wfile.write(data)
 
         def _body(self) -> dict:
-            length = int(self.headers.get("Content-Length") or 0)
+            raw_len = self.headers.get("Content-Length")
+            try:
+                length = int(raw_len) if raw_len is not None else 0
+            except ValueError:
+                raise ValidationError([{"field": "Content-Length", "message": "must be a non-negative integer"}])
+            if length < 0:
+                raise ValidationError([{"field": "Content-Length", "message": "must be a non-negative integer"}])
             if length > MAX_BODY:
                 raise ValidationError([{"field": "body", "message": "request too large"}])
             raw = self.rfile.read(length) if length else b"{}"
@@ -69,11 +75,16 @@ def make_handler(service: MatchingService, quiet: bool = False):
                 if method == "GET" and path == "/api/data-issues":
                     return self._send(200, [i.__dict__ for i in service.dataset.issues])
                 if method == "POST" and path == "/api/parse":
-                    return self._send(200, parse_text(self._body().get("text", "")))
+                    text = self._body().get("text", "")
+                    if text is not None and not isinstance(text, str):
+                        raise ValidationError([{"field": "text", "message": "must be a string"}])
+                    return self._send(200, parse_text(text or ""))
                 if method == "POST" and path == "/api/match":
                     return self._send(200, service.match(self._body()))
                 if method == "POST" and path == "/api/allocate":
                     return self._send(200, service.allocate(self._body().get("buyers")))
+                if method == "GET" and path == "/api/requests":
+                    return self._send(200, {"requests": service.store.open_requests()})
                 if method == "POST" and path == "/api/requests":
                     return self._send(201, service.create_request(self._body()))
 
@@ -81,8 +92,14 @@ def make_handler(service: MatchingService, quiet: bool = False):
                 if m:
                     rid, tail = m.group(1), m.group(2)
                     if method == "GET" and not tail:
-                        rev = query.get("revision", [None])[0]
-                        return self._send(200, service.get_request(rid, int(rev) if rev and rev.isdigit() else None))
+                        rev_raw = query.get("revision", [None])[0]
+                        rev = None
+                        if rev_raw is not None:
+                            if not rev_raw.isdigit() or int(rev_raw) < 1:
+                                raise ValidationError([{"field": "revision",
+                                                        "message": "must be a positive integer"}])
+                            rev = int(rev_raw)
+                        return self._send(200, service.get_request(rid, rev))
                     if method == "PUT" and not tail:
                         return self._send(200, service.revise_request(rid, self._body()))
                     if method == "POST" and tail == "/holds":
@@ -93,8 +110,8 @@ def make_handler(service: MatchingService, quiet: bool = False):
                         return self._send(200, {"closed": rid})
                 m = re.fullmatch(r"/api/holds/(\d+)", path)
                 if m and method == "DELETE":
-                    service.store.release_hold(int(m.group(1)))
-                    return self._send(200, {"released": int(m.group(1))})
+                    hold = service.store.release_hold(int(m.group(1)))
+                    return self._send(200, {"released": hold["id"], "hold": hold})
                 return self._send(404, {"error": f"no route for {method} {path}"})
             except ValidationError as e:
                 return self._send(400, {"error": "invalid request", "errors": e.errors})

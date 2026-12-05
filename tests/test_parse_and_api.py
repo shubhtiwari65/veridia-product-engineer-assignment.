@@ -113,6 +113,26 @@ class TestHTTP(unittest.TestCase):
         code, _ = self.call("POST", "/api/allocate", {"buyers": "both"})
         self.assertEqual(code, 400)
 
+    def test_requests_listing_revision_validation_and_holds(self):
+        code, created = self.call("POST", "/api/requests", BUYER_A)
+        self.assertEqual(code, 201)
+        rid = created["request"]["id"]
+
+        code, listed = self.call("GET", "/api/requests")
+        self.assertEqual(code, 200)
+        self.assertTrue(any(r["id"] == rid for r in listed["requests"]))
+
+        self.assertEqual(self.call("GET", f"/api/requests/{rid}?revision=abc")[0], 400)
+        self.assertEqual(self.call("GET", f"/api/requests/{rid}?revision=0")[0], 400)
+        self.assertEqual(self.call("POST", "/api/parse", {"text": {"bad": 1}})[0], 400)
+
+        code, hold = self.call("POST", f"/api/requests/{rid}/holds", {"supplier_uid": "VM1229"})
+        self.assertEqual(code, 201)
+        self.assertEqual(self.call("DELETE", f"/api/holds/{hold['id']}")[0], 200)
+        self.assertEqual(self.call("DELETE", f"/api/holds/{hold['id']}")[0], 200)
+        self.assertEqual(self.call("DELETE", "/api/holds/999999")[0], 404)
+        self.assertEqual(self.call("POST", f"/api/requests/{rid}/close")[0], 200)
+
 
 if __name__ == "__main__":
     unittest.main()

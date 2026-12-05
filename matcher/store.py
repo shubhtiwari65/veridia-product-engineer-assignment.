@@ -198,10 +198,16 @@ class Store:
         finally:
             conn.close()
 
-    def release_hold(self, hold_id: int, reason: str = "released by buyer") -> None:
+    def release_hold(self, hold_id: int, reason: str = "released by buyer") -> dict:
         with self._db() as conn:
-            conn.execute("UPDATE holds SET released_at = ?, release_reason = ? "
-                         "WHERE id = ? AND released_at IS NULL", (_iso(_now()), reason, hold_id))
+            row = conn.execute("SELECT * FROM holds WHERE id = ?", (hold_id,)).fetchone()
+            if row is None:
+                raise NotFound(f"hold {hold_id}")
+            if row["released_at"] is None:
+                conn.execute("UPDATE holds SET released_at = ?, release_reason = ? WHERE id = ?",
+                             (_iso(_now()), reason, hold_id))
+                row = conn.execute("SELECT * FROM holds WHERE id = ?", (hold_id,)).fetchone()
+        return dict(row)
 
     def holds_for(self, rid: str) -> list[dict]:
         with self._db() as conn:
