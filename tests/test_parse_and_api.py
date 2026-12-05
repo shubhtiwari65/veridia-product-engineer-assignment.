@@ -1,12 +1,15 @@
+import io
 import json
 import tempfile
 import threading
 import unittest
 import urllib.error
 import urllib.request
+from contextlib import redirect_stderr, redirect_stdout
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
+from matcher.cli import main as cli_main
 from matcher.parse import parse_text
 from matcher.requirement import validate_requirement
 from matcher.server import make_handler
@@ -132,6 +135,26 @@ class TestHTTP(unittest.TestCase):
         self.assertEqual(self.call("DELETE", f"/api/holds/{hold['id']}")[0], 200)
         self.assertEqual(self.call("DELETE", "/api/holds/999999")[0], 404)
         self.assertEqual(self.call("POST", f"/api/requests/{rid}/close")[0], 200)
+
+
+class TestCLI(unittest.TestCase):
+
+    def test_allocate_subcommand_json(self):
+        buyers_path = Path(tempfile.mkdtemp()) / "buyers.json"
+        buyers_path.write_text(json.dumps({"buyers": [
+            {"label": "A", "requirement": BUYER_A},
+            {"label": "B", "requirement": BUYER_B},
+        ]}), encoding="utf-8")
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            cli_main(["allocate", "--buyers-file", str(buyers_path), "--json"])
+        out = json.loads(buf.getvalue())
+        self.assertEqual(out["service_order"], ["B", "A"])
+
+    def test_allocate_subcommand_invalid_file_exits_2(self):
+        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as ctx:
+            cli_main(["allocate", "--buyers-file", "does-not-exist.json"])
+        self.assertEqual(ctx.exception.code, 2)
 
 
 if __name__ == "__main__":

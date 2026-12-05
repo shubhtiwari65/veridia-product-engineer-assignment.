@@ -159,6 +159,31 @@ def cmd_data_report(args):
     print(f"Full list written to {args.out}")
 
 
+def cmd_allocate(args):
+    try:
+        raw = sys.stdin.read() if args.buyers_file == "-" else Path(args.buyers_file).read_text(encoding="utf-8")
+    except OSError as exc:
+        raise ValidationError([{"field": "buyers_file", "message": f"cannot read file: {exc}"}])
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError:
+        raise ValidationError([{"field": "buyers_file", "message": "not valid JSON"}])
+    buyers = data.get("buyers") if isinstance(data, dict) else data
+    plan = _service(args).allocate(buyers)
+    if args.json:
+        print(json.dumps(plan, indent=2))
+        return
+    print(plan["rule"])
+    for c in plan["contested_suppliers"]:
+        print(f"Contested: {c['uid']} {c['name']} wanted by {' and '.join(c['wanted_by'])}: "
+              f"{c['combined_quantity']:,} units wanted, {c['capacity_per_month']:,}/month available.")
+    for p in plan["plan"]:
+        rec = p["recommended"]
+        print(f"- {p['buyer']}: {p['number_of_suitable_suppliers']} suitable, served "
+              f"#{p['served_in_position']} -> {rec['uid'] + ' ' + rec['name'] if rec else 'none'} "
+              f"({p['outcome']})")
+
+
 def cmd_serve(args):
     from .server import serve
     serve(args.host, args.port, args.csv, args.db)
@@ -193,6 +218,12 @@ def main(argv=None):
     s = sub.add_parser("scenario", help="the two-buyer scenario from the brief")
     s.add_argument("--as-of", default="2026-12-05")
     s.set_defaults(func=cmd_scenario)
+
+    al = sub.add_parser("allocate", help="allocate suppliers across competing buyers from JSON")
+    al.add_argument("--buyers-file", required=True, help="JSON file (or '-' for stdin)")
+    al.add_argument("--db", default=None, help="optional SQLite file to respect active holds")
+    al.add_argument("--json", action="store_true")
+    al.set_defaults(func=cmd_allocate)
 
     d = sub.add_parser("data-report", help="list every data problem and what was done")
     d.add_argument("--out", default="reports/data_issues.csv")

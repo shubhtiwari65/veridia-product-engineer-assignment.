@@ -164,4 +164,4 @@ offline and in tests. Cleaning and ranking stay deterministic and testable.
   supply is thin, for example stainless sheet metal.
 - Time from request to shortlist, compared with the manual process.
 
-Today, 67 tests pin down the behaviour described above.
+Today, 70 tests pin down the behaviour described above.

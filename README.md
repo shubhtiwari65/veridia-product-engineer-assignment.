@@ -41,6 +41,9 @@ python -m matcher.cli parse "1.5k stainless sheet-metal parts, ISO9001, 6 wks" -
 # the two-buyer scenario from the brief
 python -m matcher.cli scenario
 
+# allocate suppliers across competing buyers from a JSON file (or '-' for stdin)
+python -m matcher.cli allocate --buyers-file buyers.json --json
+
 # every data problem found and what was done about it
 python -m matcher.cli data-report        # writes reports/data_issues.csv
 
@@ -69,14 +72,16 @@ without running anything.
 | method | path | what it does |
 |---|---|---|
 | POST | `/api/match` | One-off search; nothing is stored. |
+| GET | `/api/requests` | List all open requests (latest revision each). |
 | POST | `/api/requests` | Create a request (version 1) and return its matches. |
 | PUT | `/api/requests/{id}` | Change a request: saves a new version and releases the old version's holds. |
 | GET | `/api/requests/{id}?revision=n` | Replay any version. |
 | POST | `/api/requests/{id}/holds` | `{"supplier_uid": "VM1006"}`. Returns 409 if another buyer already holds the capacity. |
-| DELETE | `/api/holds/{hold_id}` | Release a hold. |
+| DELETE | `/api/holds/{hold_id}` | Release a hold (404 if unknown). |
 | POST | `/api/allocate` | `{"buyers": [{"label", "requirement"}, …]}`: who should get which supplier when buyers compete. |
 | POST | `/api/parse` | `{"text": …}`: free text to a draft requirement. |
 | GET | `/api/data-issues` | The cleaning log. |
+| GET | `/api/health` | Service health check, dataset version, and supplier count. |
 
 Invalid input returns 400 with every problem listed, field by field.
 
@@ -106,6 +111,6 @@ matcher/
   parse.py        free text -> draft (rules, optional LLM)
   service.py      glue used by the CLI and the API
   server.py, static/index.html, cli.py
-tests/            67 tests: data rules, validation, matching, timing, concurrency, API
+tests/            70 tests: data rules, validation, matching, timing, concurrency, API, CLI
 reports/          generated outputs (data issues, example results, scenario)
 ```
