@@ -1,0 +1,133 @@
+row,manufacturer_id,field,problem,action
+all,*,certification_expiry,"one expiry date per supplier, even when several certificates are listed",assumed to apply to every listed certificate
+all,*,delivery_rating,"derived from on-time %, and contradicts it on rows with impossible values",not used; on-time % is used instead
+all,*,status,every row is 'active',carries no information; kept as a filter
+all,*,capacity_units_per_month,"total monthly capacity, with no record of existing commitments",treated as an upper bound; holds placed through this tool are subtracted
+4,VM1003,capacity_units_per_month,micro firm (35 staff) claims 26000/month,kept; warning shown
+6,VM1005,capacity_units_per_month,micro firm (35 staff) claims 26000/month,kept; warning shown
+15,VM1014,capacity_units_per_month,micro firm (18 staff) claims 40000/month,kept; warning shown
+22,VM1021,on_time_delivery_pct,105.5% is impossible (rating column says 'B'),treated as unknown; neutral reliability score; rating ignored
+22,VM1021,capacity_units_per_month,micro firm (35 staff) claims 40000/month,kept; warning shown
+28,VM1027,capacity_units_per_month,micro firm (18 staff) claims 26000/month,kept; warning shown
+45,VM1044,capacity_units_per_month,micro firm (35 staff) claims 26000/month,kept; warning shown
+46,VM1045,capacity_units_per_month,micro firm (18 staff) claims 40000/month,kept; warning shown
+98,VM1097,capacity_units_per_month,micro firm (18 staff) claims 40000/month,kept; warning shown
+113,VM1112,capacity_units_per_month,micro firm (35 staff) claims 40000/month,kept; warning shown
+119,VM1118,capacity_units_per_month,micro firm (18 staff) claims 26000/month,kept; warning shown
+122,VM1121,capacity_units_per_month,micro firm (18 staff) claims 26000/month,kept; warning shown
+124,VM1123,capacity_units_per_month,micro firm (18 staff) claims 26000/month,kept; warning shown
+126,VM1125,capacity_units_per_month,micro firm (35 staff) claims 40000/month,kept; warning shown
+137,VM1136,capacity_units_per_month,micro firm (18 staff) claims 26000/month,kept; warning shown
+151,VM1150,lead_time_weeks,lead time missing,"kept as unknown; listed under 'needs confirmation', never ranked"
+154,VM1153,on_time_delivery_pct,125.0% is impossible (rating column says 'B'),treated as unknown; neutral reliability score; rating ignored
+186,VM1185,capacity_units_per_month,micro firm (18 staff) claims 26000/month,kept; warning shown
+206,VM1205,capacity_units_per_month,micro firm (18 staff) claims 26000/month,kept; warning shown
+212,VM1211,capacity_units_per_month,micro firm (18 staff) claims 40000/month,kept; warning shown
+227,VM1226,capacity_units_per_month,micro firm (18 staff) claims 26000/month,kept; warning shown
+239,VM1959,capacity_units_per_month,micro firm (35 staff) claims 26000/month,kept; warning shown
+282,VM1281,lead_time_weeks,lead time missing,"kept as unknown; listed under 'needs confirmation', never ranked"
+294,VM1293,capacity_units_per_month,micro firm (35 staff) claims 26000/month,kept; warning shown
+298,VM1297,capacity_units_per_month,micro firm (35 staff) claims 40000/month,kept; warning shown
+315,VM1314,capacity_units_per_month,micro firm (18 staff) claims 26000/month,kept; warning shown
+344,VM1343,capacity_units_per_month,micro firm (35 staff) claims 40000/month,kept; warning shown
+346,VM1345,capacity_units_per_month,micro firm (18 staff) claims 26000/month,kept; warning shown
+377,VM1376,capacity_units_per_month,micro firm (35 staff) claims 40000/month,kept; warning shown
+390,VM1389,on_time_delivery_pct,126.4% is impossible (rating column says 'C'),treated as unknown; neutral reliability score; rating ignored
+392,VM1391,on_time_delivery_pct,107.7% is impossible (rating column says 'B'),treated as unknown; neutral reliability score; rating ignored
+402,VM1401,on_time_delivery_pct,132.7% is impossible (rating column says 'C'),treated as unknown; neutral reliability score; rating ignored
+430,VM1429,on_time_delivery_pct,142.6% is impossible (rating column says 'A'),treated as unknown; neutral reliability score; rating ignored
+439,VM1438,lead_time_weeks,lead time missing,"kept as unknown; listed under 'needs confirmation', never ranked"
+449,VM1448,lead_time_weeks,lead time missing,"kept as unknown; listed under 'needs confirmation', never ranked"
+454,VM1453,capacity_units_per_month,micro firm (18 staff) claims 40000/month,kept; warning shown
+465,VM1464,capacity_units_per_month,micro firm (18 staff) claims 26000/month,kept; warning shown
+492,VM1491,capacity_units_per_month,micro firm (18 staff) claims 40000/month,kept; warning shown
+497,VM1496,capacity_units_per_month,micro firm (35 staff) claims 40000/month,kept; warning shown
+508,VM1507,capacity_units_per_month,micro firm (35 staff) claims 26000/month,kept; warning shown
+522,VM1521,on_time_delivery_pct,135.4% is impossible (rating column says 'C'),treated as unknown; neutral reliability score; rating ignored
+527,VM1526,lead_time_weeks,lead time missing,"kept as unknown; listed under 'needs confirmation', never ranked"
+532,VM1531,capacity_units_per_month,micro firm (35 staff) claims 26000/month,kept; warning shown
+556,VM1555,capacity_units_per_month,micro firm (35 staff) claims 40000/month,kept; warning shown
+563,VM1562,capacity_units_per_month,micro firm (18 staff) claims 26000/month,kept; warning shown
+568,VM1567,capacity_units_per_month,micro firm (18 staff) claims 40000/month,kept; warning shown
+614,VM1613,capacity_units_per_month,micro firm (18 staff) claims 26000/month,kept; warning shown
+642,VM1641,capacity_units_per_month,micro firm (18 staff) claims 40000/month,kept; warning shown
+664,VM1663,lead_time_weeks,lead time missing,"kept as unknown; listed under 'needs confirmation', never ranked"
+679,VM1678,capacity_units_per_month,micro firm (35 staff) claims 26000/month,kept; warning shown
+708,VM1707,on_time_delivery_pct,133.8% is impossible (rating column says 'A'),treated as unknown; neutral reliability score; rating ignored
+708,VM1707,capacity_units_per_month,micro firm (35 staff) claims 40000/month,kept; warning shown
+727,VM1726,lead_time_weeks,lead time missing,"kept as unknown; listed under 'needs confirmation', never ranked"
+775,VM1774,capacity_units_per_month,micro firm (35 staff) claims 26000/month,kept; warning shown
+778,VM1777,lead_time_weeks,lead time missing,"kept as unknown; listed under 'needs confirmation', never ranked"
+792,VM1791,capacity_units_per_month,micro firm (18 staff) claims 26000/month,kept; warning shown
+800,VM1799,capacity_units_per_month,micro firm (18 staff) claims 26000/month,kept; warning shown
+829,VM1828,capacity_units_per_month,micro firm (35 staff) claims 40000/month,kept; warning shown
+830,VM1829,capacity_units_per_month,micro firm (18 staff) claims 26000/month,kept; warning shown
+833,VM1832,capacity_units_per_month,micro firm (18 staff) claims 26000/month,kept; warning shown
+839,VM1838,capacity_units_per_month,micro firm (35 staff) claims 40000/month,kept; warning shown
+863,VM1862,capacity_units_per_month,micro firm (35 staff) claims 40000/month,kept; warning shown
+867,VM1866,capacity_units_per_month,micro firm (35 staff) claims 40000/month,kept; warning shown
+870,VM1869,on_time_delivery_pct,141.7% is impossible (rating column says 'C'),treated as unknown; neutral reliability score; rating ignored
+871,VM1870,capacity_units_per_month,micro firm (35 staff) claims 26000/month,kept; warning shown
+894,VM1893,capacity_units_per_month,micro firm (35 staff) claims 40000/month,kept; warning shown
+895,VM1894,capacity_units_per_month,micro firm (35 staff) claims 40000/month,kept; warning shown
+913,VM1912,capacity_units_per_month,micro firm (18 staff) claims 26000/month,kept; warning shown
+923,VM1922,capacity_units_per_month,micro firm (18 staff) claims 40000/month,kept; warning shown
+924,VM1923,capacity_units_per_month,micro firm (18 staff) claims 40000/month,kept; warning shown
+933,VM1932,capacity_units_per_month,micro firm (35 staff) claims 40000/month,kept; warning shown
+954,VM1953,capacity_units_per_month,micro firm (18 staff) claims 26000/month,kept; warning shown
+956,VM1955,lead_time_weeks,lead time missing,"kept as unknown; listed under 'needs confirmation', never ranked"
+961,VM1960,on_time_delivery_pct,110.6% is impossible (rating column says 'C'),treated as unknown; neutral reliability score; rating ignored
+963,VM1962,capacity_units_per_month,micro firm (35 staff) claims 40000/month,kept; warning shown
+972,VM1971,capacity_units_per_month,micro firm (18 staff) claims 26000/month,kept; warning shown
+985,VM1984,lead_time_weeks,lead time missing,"kept as unknown; listed under 'needs confirmation', never ranked"
+902,VM1901,row,duplicate of VM1051 'Cauvery Summit Machine Works' (row 52); only the name suffix differs,merged into VM1051
+903,VM1902,row,duplicate of VM1054 'Bhima Vertex Precision Components' (row 55); only the name suffix differs,merged into VM1054
+904,VM1903,row,duplicate of VM1057 'Malabar Harbor Machining Pvt Ltd' (row 58); only the name suffix differs,merged into VM1057
+905,VM1904,row,duplicate of VM1060 'Deccan Vertex Industrial Parts' (row 61); only the name suffix differs,merged into VM1060
+906,VM1905,row,duplicate of VM1063 'Bhima Titan Metal Works' (row 64); only the name suffix differs,merged into VM1063
+907,VM1906,row,duplicate of VM1066 'Ganga Quantum Machining Pvt Ltd' (row 67); only the name suffix differs,merged into VM1066
+908,VM1907,row,duplicate of VM1069 'Periyar Orion Machining Pvt Ltd' (row 70); only the name suffix differs,merged into VM1069
+909,VM1908,row,duplicate of VM1072 'Betwa Steel Industrial Parts' (row 73); only the name suffix differs,merged into VM1072
+910,VM1909,row,duplicate of VM1075 'Kaveri Summit Engineering Works' (row 76); only the name suffix differs,merged into VM1075
+911,VM1910,row,duplicate of VM1078 'Periyar Harbor Castings Pvt Ltd' (row 79); only the name suffix differs,merged into VM1078
+414,VM1254,manufacturer_id,ID already used by a different company,kept; referred to as VM1254-2
+496,VM1233,manufacturer_id,ID already used by a different company,kept; referred to as VM1233-2
+625,VM1624,manufacturer_id,ID already used by a different company,kept; referred to as VM1624-2
+647,VM1646,manufacturer_id,ID already used by a different company,kept; referred to as VM1646-2
+740,VM1739,manufacturer_id,ID already used by a different company,kept; referred to as VM1739-2
+744,VM1405,manufacturer_id,ID already used by a different company,kept; referred to as VM1405-2
+805,VM1607,manufacturer_id,ID already used by a different company,kept; referred to as VM1607-2
+960,VM1959,manufacturer_id,ID already used by a different company,kept; referred to as VM1959-2
+977,VM1976,manufacturer_id,ID already used by a different company,kept; referred to as VM1976-2
+1001,VM1092,manufacturer_id,ID already used by a different company,kept; referred to as VM1092-2
+202,VM1201,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+203,VM1202,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+204,VM1203,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+205,VM1204,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+206,VM1205,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+207,VM1206,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+208,VM1207,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+209,VM1208,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+210,VM1209,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+211,VM1210,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+212,VM1211,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+213,VM1212,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+214,VM1213,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+215,VM1214,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+216,VM1215,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+217,VM1216,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+218,VM1217,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+219,VM1218,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+220,VM1219,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+221,VM1220,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+222,VM1221,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+223,VM1222,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+224,VM1223,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+225,VM1224,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+226,VM1225,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+227,VM1226,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+228,VM1227,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+229,VM1228,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+230,VM1229,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+231,VM1230,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown
+302,VM1301,certification_expiry,expiry 2028-06-30 shared by 31 suppliers,kept; warning shown

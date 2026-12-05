@@ -1,0 +1,68 @@
+Request: 1,500 x stainless steel / sheet metal, certs ISO 9001, within 6 wks
+As of 2026-12-05 | dataset 6bd8e0ed7e19
+
+1 supplier meets every requirement.
+
+How suppliers were narrowed down:
+  all suppliers (after de-duplication)             -> 990
+  material                                   -780  -> 210
+  process                                    -165  -> 45
+  certification                               -36  -> 9
+  quantity                                     -2  -> 7
+  lead_time                                    -6  -> 1
+
+MATCHES
+#1   VM1006    Betwa Crest Precision Components           score  49.6  Ahmedabad, Gujarat
+        + Works stainless steel
+        + Offers sheet metal
+        + ISO 9001 valid until 2029-02-05 (25 months after parts are ready)
+        + Takes 1,500 (accepts 300-10,000)
+        + Lead time 6 wks: ready 2027-01-16, 0 wks to spare
+        ! Order uses 100% of monthly capacity: little room for other customers or a second batch.
+        score: reliability 24.2, cert_headroom 15.0, export 5.3, audit 5.0, lead_time 0.0, capacity 0.0
+
+NEAR MISSES (one requirement not met)
+ -   VM1544    Tungabhadra Kestrel Components LLP         score  71.3  Chennai, Tamil Nadu
+        + Works stainless steel
+        + Offers sheet metal
+        + ISO 9001 valid until 2028-04-03 (15 months after parts are ready)
+        + Lead time 2 wks: ready 2026-12-19, 4 wks to spare
+        x 1,500 is outside its order range 2,000-8,000
+        score: reliability 27.6, lead_time 16.7, cert_headroom 9.7, capacity 9.4, audit 4.7, export 3.3
+ -   VM1081    Aravalli Sigma Machining Pvt Ltd           score  69.5  Ludhiana, Punjab
+        + Works stainless steel
+        + Offers sheet metal
+        + ISO 9001 valid until 2029-04-15 (25 months after parts are ready)
+        + Takes 1,500 (accepts 50-8,000)
+        x Lead time 12 wks is over the 6 wks available
+        score: reliability 31.4, cert_headroom 15.0, export 10.0, capacity 9.4, audit 3.7, lead_time 0.0
+ -   VM1425    Krishna Alloy Components LLP               score  67.4  Hyderabad, Telangana
+        + Works stainless steel
+        + Offers sheet metal
+        + ISO 9001 valid until 2028-06-17 (16 months after parts are ready)
+        + Takes 1,500 (accepts 200-2,000)
+        x Lead time 10 wks is over the 6 wks available
+        score: reliability 32.9, cert_headroom 10.1, export 10.0, capacity 9.4, audit 5.0, lead_time 0.0
+ -   VM1787    Bhima Crest Tooling Systems                score  58.0  Kolhapur, Maharashtra
+        + Works stainless steel
+        + Offers sheet metal
+        + Takes 1,500 (accepts 200-8,000)
+        + Lead time 5 wks: ready 2027-01-09, 1 wk to spare
+        x Does not hold ISO 9001
+        score: reliability 30.4, export 9.3, capacity 9.2, audit 5.0, lead_time 4.2, cert_headroom 0.0
+ -   VM1514    Tungabhadra Steel Metal Works              score  56.7  Bengaluru, Karnataka
+        + Works stainless steel
+        + Offers sheet metal
+        + Takes 1,500 (accepts 100-3,000)
+        + Lead time 3 wks: ready 2026-12-26, 3 wks to spare
+        x Does not hold ISO 9001
+        ! Certificates lapse on 2027-12-19, within a year of the first batch: confirm renewal before planning repeat batches.
+        score: reliability 24.2, lead_time 12.5, export 10.0, capacity 5.0, audit 5.0, cert_headroom 0.0
+
+Assumptions:
+  - Answer computed as of 2026-12-05. The same request with the same as_of gives the same answer.
+  - Lead time is production time: parts are ready lead-time weeks after as_of.
+  - No shipping time allowed for: the deadline is treated as the ready-to-ship date. Set transit_weeks if the deadline means delivered.
+  - A required certificate must still be valid on the day the parts are ready.
+  - One expiry date per supplier is applied to all its certificates (the data has no more detail).
+  - Unknown values score as neutral (0.5) and are flagged, never guessed.

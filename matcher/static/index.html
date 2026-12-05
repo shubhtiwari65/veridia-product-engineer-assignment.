@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veridia · Manufacturer matcher</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5d6678; --line:#dfe3ea; --bg:#f6f7f9; --card:#fff;
+          --accent:#1f5eff; --ok:#167a3e; --warn:#a35a00; --bad:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:14px 24px; background:var(--card); border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:baseline; }
+  header h1 { font-size:18px; margin:0; } header span { color:var(--muted); font-size:13px; }
+  main { display:grid; grid-template-columns: 360px 1fr; gap:20px; padding:20px 24px; align-items:start; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
+  input, select, textarea { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; }
+  textarea { min-height:78px; resize:vertical; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .certs { display:flex; flex-wrap:wrap; gap:6px 14px; } .certs label { display:flex; gap:5px; margin:0; color:var(--ink); }
+  .certs input { width:auto; }
+  button { font:inherit; border:1px solid var(--accent); background:var(--accent); color:#fff; padding:8px 14px; border-radius:6px; cursor:pointer; }
+  button.secondary { background:#fff; color:var(--accent); }
+  button.small { padding:4px 10px; font-size:13px; }
+  button:disabled { opacity:.5; cursor:default; }
+  .actions { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .hint { font-size:12px; color:var(--muted); margin-top:4px; }
+  .notes { font-size:13px; color:var(--warn); margin:6px 0 0; padding-left:18px; }
+  .errors { color:var(--bad); font-size:14px; } .errors li { margin:2px 0; }
+  .summary { font-size:17px; font-weight:600; margin:0 0 4px; }
+  .meta { color:var(--muted); font-size:13px; }
+  .funnel { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0; font-size:13px; }
+  .funnel div { background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:4px 8px; }
+  .funnel b { font-variant-numeric: tabular-nums; }
+  h2 { font-size:15px; margin:22px 0 8px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; margin-bottom:10px; }
+  .card.dim { opacity:.75; }
+  .head { display:flex; justify-content:space-between; gap:10px; align-items:start; }
+  .name { font-weight:600; } .rank { color:var(--muted); margin-right:6px; }
+  .score { font-size:22px; font-weight:700; font-variant-numeric: tabular-nums; text-align:right; }
+  .score small { display:block; font-size:11px; font-weight:400; color:var(--muted); }
+  ul.fit, ul.fail, ul.warn { list-style:none; padding:0; margin:8px 0 0; font-size:14px; }
+  ul.fit li::before { content:"✓ "; color:var(--ok); } ul.fail li::before { content:"✗ "; color:var(--bad); }
+  ul.warn li { color:var(--warn); } ul.warn li::before { content:"! "; font-weight:700; }
+  details { margin-top:8px; font-size:13px; } summary { cursor:pointer; color:var(--accent); }
+  .bars { display:grid; grid-template-columns: 110px 1fr 70px; gap:4px 8px; align-items:center; margin-top:6px; }
+  .bar { height:8px; background:var(--bg); border-radius:4px; overflow:hidden; } .bar i { display:block; height:100%; background:var(--accent); }
+  .tag { display:inline-block; font-size:12px; padding:1px 7px; border-radius:10px; background:#e8f0ff; color:var(--accent); margin-left:6px; }
+  .tag.held { background:#fff1e0; color:var(--warn); }
+  #toast { position:fixed; bottom:20px; right:20px; background:var(--ink); color:#fff; padding:10px 14px; border-radius:8px; display:none; max-width:420px; }
+  .empty { color:var(--muted); padding:40px 0; text-align:center; }
+</style>
+</head>
+<body>
+<header><h1>Veridia · Manufacturer matcher</h1><span id="ds"></span></header>
+<main>
+  <section class="panel">
+    <label for="free">Describe what you need (optional)</label>
+    <textarea id="free" placeholder="e.g. About 1,000 aluminium CNC parts with ISO 9001, needed in Germany within six weeks"></textarea>
+    <div class="actions"><button class="secondary small" id="parseBtn">Fill the form from this text</button></div>
+    <ul class="notes" id="parseNotes"></ul>
+
+    <div class="row">
+      <div><label for="material">Material</label>
+        <select id="material"><option value="">Choose…</option></select></div>
+      <div><label for="process">Process</label>
+        <select id="process"><option value="">Choose…</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="quantity">Quantity per order</label><input id="quantity" inputmode="numeric" placeholder="1000"></div>
+      <div><label for="within">Needed within (weeks)</label><input id="within" inputmode="numeric" placeholder="6"></div>
+    </div>
+    <label>Required certifications</label>
+    <div class="certs" id="certs"></div>
+    <div class="row">
+      <div><label for="transit">Shipping time to allow (weeks)</label><input id="transit" inputmode="numeric" value="0">
+        <div class="hint">0 = deadline is when parts are ready to ship.</div></div>
+      <div><label for="asof">Answer as of</label><input id="asof" type="date">
+        <div class="hint">Certificates are checked against this date.</div></div>
+    </div>
+    <label for="dest">Destination (optional)</label><input id="dest" placeholder="Germany">
+    <div class="actions">
+      <button id="findBtn">Find suppliers</button>
+      <button class="secondary" id="newBtn" style="display:none">Start a new request</button>
+    </div>
+    <div class="hint" id="reqInfo"></div>
+    <ul class="errors" id="errors"></ul>
+  </section>
+
+  <section id="results"><div class="empty">Fill in a requirement and press <b>Find suppliers</b>.</div></section>
+</main>
+<div id="toast"></div>
+
+<script>
+const MATERIALS = ["aluminium","stainless steel","mild steel","cast iron","titanium","copper","brass","nylon","ABS"];
+const PROCESSES = ["CNC machining","CNC milling","CNC turning","grinding","EDM","sheet metal","welding","forging","casting","injection moulding"];
+const CERTS = ["ISO 9001","ISO 14001","ISO 13485","IATF 16949","AS9100"];
+let current = null;   // {id, revision}
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+MATERIALS.forEach(m => $("material").insertAdjacentHTML("beforeend", `<option>${esc(m)}</option>`));
+PROCESSES.forEach(p => $("process").insertAdjacentHTML("beforeend", `<option>${esc(p)}</option>`));
+CERTS.forEach(c => $("certs").insertAdjacentHTML("beforeend",
+  `<label><input type="checkbox" value="${esc(c)}"> ${esc(c)}</label>`));
+$("asof").value = new Date().toISOString().slice(0, 10);
+
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.style.display = "block";
+  clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", 4500); }
+
+async function api(method, url, body) {
+  const r = await fetch(url, {method, headers: {"Content-Type": "application/json"},
+                              body: body ? JSON.stringify(body) : undefined});
+  const data = await r.json().catch(() => ({error: "bad response"}));
+  if (!r.ok) throw Object.assign(new Error(data.error || r.statusText), {data});
+  return data;
+}
+
+fetch("/api/health").then(r => r.json()).then(h =>
+  $("ds").textContent = `${h.suppliers} suppliers · dataset ${h.dataset_version}`);
+
+function payload() {
+  const p = {
+    material: $("material").value, process: $("process").value, quantity: $("quantity").value.trim(),
+    certifications: [...document.querySelectorAll("#certs input:checked")].map(i => i.value),
+    transit_weeks: $("transit").value.trim() || 0, as_of: $("asof").value, destination: $("dest").value.trim(),
+  };
+  if ($("within").value.trim()) p.within_weeks = $("within").value.trim();
+  return p;
+}
+
+$("parseBtn").onclick = async () => {
+  $("parseNotes").innerHTML = "";
+  try {
+    const res = await api("POST", "/api/parse", {text: $("free").value});
+    const d = res.draft;
+    if (d.material) $("material").value = d.material;
+    if (d.process) { const opt = PROCESSES.find(p => p.toLowerCase() === d.process.toLowerCase());
+                     $("process").value = opt || ""; }
+    if (d.quantity) $("quantity").value = d.quantity;
+    if (d.within_weeks) $("within").value = d.within_weeks;
+    if (d.needed_by) { const w = Math.floor((new Date(d.needed_by) - new Date($("asof").value)) / 6048e5);
+                       if (w > 0) $("within").value = w; }
+    if (d.transit_weeks) $("transit").value = d.transit_weeks;
+    if (d.destination) $("dest").value = d.destination;
+    document.querySelectorAll("#certs input").forEach(i => i.checked = (d.certifications || []).includes(i.value));
+    const notes = [`Read by ${res.method === "llm" ? "the AI parser" : "the rule-based parser"}: check the form before searching.`, ...res.notes];
+    $("parseNotes").innerHTML = notes.map(n => `<li>${esc(n)}</li>`).join("");
+  } catch (e) { toast(e.message); }
+};
+
+$("findBtn").onclick = async () => {
+  $("errors").innerHTML = "";
+  try {
+    const res = current
+      ? await api("PUT", `/api/requests/${current.id}`, payload())
+      : await api("POST", "/api/requests", payload());
+    current = {id: res.request.id, revision: res.request.revision};
+    if (res.holds_released && res.holds_released.length)
+      toast(`Requirement changed: released ${res.holds_released.length} hold(s) from the previous version.`);
+    showRequest(res.request); render(res.result);
+  } catch (e) {
+    const errs = e.data && e.data.errors ? e.data.errors : [{field: "", message: e.message}];
+    $("errors").innerHTML = errs.map(x => `<li><b>${esc(x.field)}</b> ${esc(x.message)}</li>`).join("");
+  }
+};
+
+$("newBtn").onclick = () => { current = null; $("reqInfo").textContent = ""; $("newBtn").style.display = "none";
+  $("findBtn").textContent = "Find suppliers";
+  $("results").innerHTML = '<div class="empty">Fill in a requirement and press <b>Find suppliers</b>.</div>'; };
+
+function showRequest(r) {
+  $("reqInfo").textContent = `Request ${r.id}, version ${r.revision}. Changing the form and pressing Update saves a new version; the old one stays replayable.`;
+  $("findBtn").textContent = "Update request"; $("newBtn").style.display = "";
+}
+
+async function hold(uid) {
+  try {
+    const h = await api("POST", `/api/requests/${current.id}/holds`, {supplier_uid: uid});
+    toast(`Held ${h.quantity.toLocaleString()} units at ${uid} until ${h.expires_at.slice(0, 16).replace("T", " ")} UTC.`);
+    const res = await api("GET", `/api/requests/${current.id}`); render(res.result, res.holds);
+  } catch (e) { toast(e.message); }
+}
+
+function card(e, kind, holds) {
+  const held = (holds || []).some(h => h.supplier_uid === e.uid && !h.released_at);
+  const av = e.availability || {};
+  const bars = e.score_breakdown.map(b => `
+      <span>${esc(b.factor.replace("_", " "))}</span>
+      <span class="bar" title="${esc(b.detail)}"><i style="width:${b.value * 100}%"></i></span>
+      <span>${b.points} / ${Math.round(b.weight * 100)}</span>`).join("");
+  return `<div class="card ${kind !== "match" ? "dim" : ""}">
+    <div class="head"><div>
+        <div>${kind === "match" ? `<span class="rank">#${e.rank}</span>` : ""}<span class="name">${esc(e.name)}</span>
+          <span class="tag">${esc(e.uid)}</span>${held ? '<span class="tag held">held by you</span>' : ""}</div>
+        <div class="meta">${esc(e.location)} · ${esc(e.contact.email)}${e.ready_by ? ` · ready ${esc(e.ready_by)}` : ""}${e.estimated_arrival ? ` · arrives ≈ ${esc(e.estimated_arrival)}` : ""}</div>
+      </div>
+      <div class="score">${e.score}<small>of 100</small></div></div>
+    <ul class="fit">${e.fit.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+    <ul class="fail">${e.failed.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+    <ul class="warn">${e.warnings.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+    <details><summary>Why this score?</summary><div class="bars">${bars}</div>
+      <div class="hint">${e.score_breakdown.map(b => esc(b.detail)).join(" · ")}</div></details>
+    ${kind === "match" && current ? `<div class="actions"><button class="small secondary" ${held || av.can_hold === false ? "disabled" : ""}
+        onclick="hold('${esc(e.uid)}')">${held ? "Capacity held" : av.can_hold === false ? "Capacity held by others" : "Hold capacity (48 h)"}</button></div>` : ""}
+  </div>`;
+}
+
+function render(res, holds) {
+  const r = res.requirement;
+  let h = `<div class="panel"><p class="summary">${esc(res.summary)}</p>
+    <div class="meta">${r.quantity.toLocaleString()} × ${esc(r.material)} · ${esc(r.process_asked)}
+      ${r.certifications.length ? " · " + esc(r.certifications.join(", ")) : ""}
+      ${r.within_weeks ? ` · by ${esc(r.deadline)}` : ""} · as of ${esc(r.as_of)} · dataset ${esc(res.dataset_version)}</div>
+    <div class="funnel">${res.funnel.map(f => `<div>${esc(f.step)} <b>${f.remaining}</b>${f.removed !== undefined ? ` (−${f.removed})` : ""}</div>`).join("")}</div>
+    ${(res.input_warnings || []).map(w => `<div class="meta">• ${esc(w)}</div>`).join("")}
+    <details><summary>Assumptions behind this answer</summary><ul>${res.assumptions.map(a => `<li>${esc(a)}</li>`).join("")}</ul></details>
+  </div>`;
+  if (res.matches.length) h += `<h2>Matches</h2>` + res.matches.map(e => card(e, "match", holds)).join("");
+  if (res.needs_confirmation.length) h += `<h2>May qualify: lead time not on record</h2>` + res.needs_confirmation.map(e => card(e, "confirm")).join("");
+  if (res.near_misses.length) h += `<h2>Near misses: one requirement not met</h2>` + res.near_misses.map(e => card(e, "near")).join("");
+  $("results").innerHTML = h;
+}
+</script>
+</body>
+</html>

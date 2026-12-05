@@ -1,0 +1,15 @@
+=== Buyer A: ~1,000 aluminium CNC parts, ISO 9001, within 6 weeks ===
+33 suppliers meet every requirement; showing the top 10.
+=== Buyer B: ~1,500 stainless sheet-metal parts, ISO 9001, within 6 weeks ===
+1 supplier meets every requirement. -> VM1006 Betwa Crest Precision Components
+
+=== Both arrive at once ===
+Buyers with fewer suitable suppliers are served first; each gets the highest-ranked supplier that still has capacity.
+Contested: VM1006 Betwa Crest Precision Components is suitable for Buyer A and Buyer B: 2,500 units wanted, 1,500/month available.
+- Buyer A: 33 suitable, served #2 -> VM1229 Indus Ridge Machine Works (best-ranked supplier)
+- Buyer B: 1 suitable, served #1 -> VM1006 Betwa Crest Precision Components (best-ranked supplier)
+
+Interactive view: Buyer A sees VM1006 at rank 21 of 33, with these warnings:
+  ! This is the only matching supplier for another open request (REQ-146A3492). Prefer an alternative if one suits you.
+Buyer B holds VM1006: 1,500 units until 2026-12-07T09:56:43+00:00
+Buyer A then tries to hold it: refused, VM1006: 1,500 of 1,500 units/month already held by other buyers; cannot hold 1,000 more

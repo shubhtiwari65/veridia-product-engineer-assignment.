@@ -1,0 +1,102 @@
+Request: 1,000 x aluminium / CNC machining, certs ISO 9001, within 6 wks
+As of 2026-12-05 | dataset 6bd8e0ed7e19
+
+33 suppliers meet every requirement; showing the top 5.
+
+How suppliers were narrowed down:
+  all suppliers (after de-duplication)             -> 990
+  material                                   -750  -> 240
+  process                                    -111  -> 129
+  certification                               -83  -> 46
+  quantity                                     -2  -> 44
+  lead_time                                   -11  -> 33
+
+MATCHES
+#1   VM1229    Indus Ridge Machine Works                  score  75.9  Aurangabad, Maharashtra
+        + Works aluminium
+        + Offers CNC milling
+        + ISO 9001 valid until 2028-06-30 (18 months after parts are ready)
+        + Takes 1,000 (accepts 200-5,000)
+        + Lead time 4 wks: ready 2027-01-02, 2 wks to spare
+        ! Certificate expiry 2028-06-30 is shared by 31 suppliers: looks bulk-entered, verify the certificate.
+        score: reliability 31.8, cert_headroom 11.2, export 10.0, capacity 9.6, lead_time 8.3, audit 5.0
+#2   VM1225    Konkan Micro Industrial Parts              score  75.1  Coimbatore, Tamil Nadu
+        + Works aluminium
+        + Offers CNC milling
+        + ISO 9001 valid until 2028-06-30 (18 months after parts are ready)
+        + Takes 1,000 (accepts 500-5,000)
+        + Lead time 4 wks: ready 2027-01-02, 2 wks to spare
+        ! Certificate expiry 2028-06-30 is shared by 31 suppliers: looks bulk-entered, verify the certificate.
+        score: reliability 31.9, cert_headroom 11.2, export 10.0, capacity 9.6, lead_time 8.3, audit 4.0
+#3   VM1208    Kaveri Orion Machining Pvt Ltd             score  73.9  Kolhapur, Maharashtra
+        + Works aluminium
+        + Offers CNC milling
+        + ISO 9001 valid until 2028-06-30 (18 months after parts are ready)
+        + Takes 1,000 (accepts 500-8,000)
+        + Lead time 4 wks: ready 2027-01-02, 2 wks to spare
+        ! Certificate expiry 2028-06-30 is shared by 31 suppliers: looks bulk-entered, verify the certificate.
+        score: reliability 32.2, cert_headroom 11.2, capacity 9.2, lead_time 8.3, export 8.0, audit 5.0
+#4   VM1215    Konkan Crest Tooling Systems               score  73.6  Bengaluru, Karnataka
+        + Works aluminium
+        + Offers CNC milling
+        + ISO 9001 valid until 2028-06-30 (18 months after parts are ready)
+        + Takes 1,000 (accepts 200-3,000)
+        + Lead time 4 wks: ready 2027-01-02, 2 wks to spare
+        ! Certificate expiry 2028-06-30 is shared by 31 suppliers: looks bulk-entered, verify the certificate.
+        score: reliability 32.2, cert_headroom 11.2, export 9.3, capacity 9.2, lead_time 8.3, audit 3.4
+#5   VM1205    Satpura Quantum Castings Pvt Ltd           score  70.5  Jamshedpur, Jharkhand
+        + Works aluminium
+        + Offers CNC milling
+        + ISO 9001 valid until 2028-06-30 (18 months after parts are ready)
+        + Takes 1,000 (accepts 500-8,000)
+        + Lead time 4 wks: ready 2027-01-02, 2 wks to spare
+        ! Claims 26,000 units/month with 18 staff: verify capacity.
+        ! Certificate expiry 2028-06-30 is shared by 31 suppliers: looks bulk-entered, verify the certificate.
+        score: reliability 26.3, cert_headroom 11.2, export 10.0, capacity 9.6, lead_time 8.3, audit 5.0
+
+NEAR MISSES (one requirement not met)
+ -   VM1503    Sabarmati Sterling Components LLP          score  70.1  Coimbatore, Tamil Nadu
+        + Works aluminium
+        + Offers CNC turning
+        + Takes 1,000 (accepts 250-8,000)
+        + Lead time 2 wks: ready 2026-12-19, 4 wks to spare
+        x Does not hold ISO 9001
+        score: reliability 31.5, lead_time 16.7, capacity 9.2, export 8.7, audit 4.1, cert_headroom 0.0
+ -   VM1732    Vindhya Orion Components LLP               score  67.9  Kolhapur, Maharashtra
+        + Works aluminium
+        + Offers CNC milling
+        + Takes 1,000 (accepts 100-2,000)
+        + Lead time 3 wks: ready 2026-12-26, 3 wks to spare
+        x Does not hold ISO 9001
+        ! Certificates lapse on 2027-04-02, within a year of the first batch: confirm renewal before planning repeat batches.
+        score: reliability 33.6, lead_time 12.5, capacity 9.4, export 7.3, audit 5.0, cert_headroom 0.0
+ -   VM1369    Krishna Steel Machine Works                score  67.7  Pune, Maharashtra
+        + Works aluminium
+        + Offers CNC milling and CNC turning
+        + ISO 9001 valid until 2029-06-01 (27 months after parts are ready)
+        + Takes 1,000 (accepts 500-1,500)
+        x Lead time 12 wks is over the 6 wks available
+        score: reliability 29.8, cert_headroom 15.0, export 10.0, capacity 7.9, audit 5.0, lead_time 0.0
+ -   VM1723    Vindhya Orion Castings Pvt Ltd             score  67.6  Chennai, Tamil Nadu
+        + Works aluminium
+        + Offers CNC milling
+        + Takes 1,000 (accepts 200-5,000)
+        + Lead time 2 wks: ready 2026-12-19, 4 wks to spare
+        x Does not hold ISO 9001
+        ! Certificates lapse on 2027-07-19, within a year of the first batch: confirm renewal before planning repeat batches.
+        score: reliability 29.3, lead_time 16.7, export 10.0, capacity 9.8, audit 1.9, cert_headroom 0.0
+ -   VM1275    Tungabhadra Harbor Components LLP          score  66.3  Chennai, Tamil Nadu
+        + Works aluminium
+        + Offers CNC turning
+        + ISO 9001 valid until 2029-01-23 (23 months after parts are ready)
+        + Takes 1,000 (accepts 1,000-3,000)
+        x Lead time 11 wks is over the 6 wks available
+        score: reliability 29.3, cert_headroom 14.5, export 10.0, capacity 7.9, audit 4.7, lead_time 0.0
+
+Assumptions:
+  - Answer computed as of 2026-12-05. The same request with the same as_of gives the same answer.
+  - Lead time is production time: parts are ready lead-time weeks after as_of.
+  - No shipping time allowed for: the deadline is treated as the ready-to-ship date. Set transit_weeks if the deadline means delivered.
+  - A required certificate must still be valid on the day the parts are ready.
+  - One expiry date per supplier is applied to all its certificates (the data has no more detail).
+  - Unknown values score as neutral (0.5) and are flagged, never guessed.
